@@ -37,6 +37,15 @@ import {
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 const TransactionTable = ({ transactions }) => {
   const router = useRouter();
@@ -50,6 +59,15 @@ const TransactionTable = ({ transactions }) => {
   const [typeFilter, setTypeFilter] = useState("");
   const [recurringFilter, setRecurringFilter] = useState("");
 
+  //   useEffect({(searchTerm)
+  // =>{
+  //   if(
+  //     trnsaction.description.includes(searchTerm.trim().toLowercase())
+  //    )
+  //    return
+  // }
+
+  // },[searchTerm]}
   const handleSort = (field) => {
     setSortConfig((current) => ({
       field,
@@ -78,10 +96,28 @@ const TransactionTable = ({ transactions }) => {
     <div className="space-y-4">
       {/* Filters */}
       <div>
-        <div>
-          <Search className="h-4 w-4 text-muted-foreground" />
-          {/* <Input /> */}
+        <div className="relative flex-1">
+          <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
+          <Input
+            value={searchTerm}
+            type="text"
+            placeholder="Search Transactions"
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="pl-8"
+          />
         </div>
+        <Select>
+          <SelectTrigger >
+            <SelectValue placeholder="All Types/>
+
+            
+          </SelectTrigger>
+          <SelectContent>
+           
+           
+            <SelectItem value="system">System</SelectItem>
+          </SelectContent>
+        </Select>
       </div>
       {/* Transactions */}
       <div className="rounded-md border ">
